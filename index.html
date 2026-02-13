@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micro Story Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📖 Micro Story Generator</h1>
+
+    <div class="input-section">
+      <input type="text" id="name" placeholder="Enter a name" required>
+      <input type="text" id="object" placeholder="Enter an object" required>
+      <input type="text" id="place" placeholder="Enter a place" required>
+      <input type="text" id="adjective" placeholder="Enter an adjective" required>
+      <input type="text" id="action" placeholder="Enter an action" required>
+      <button id="generateBtn">Generate Story</button>
+    </div>
+  </div>
+
+<script>
+const generateBtn = document.getElementById("generateBtn");
+
+generateBtn.addEventListener("click", () => {
+  const name = document.getElementById("name").value || "Alex";
+  const object = document.getElementById("object").value || "mysterious object";
+  const place = document.getElementById("place").value || "the forest";
+  const adjective = document.getElementById("adjective").value || "ancient";
+  const action = document.getElementById("action").value || "stumbled upon";
+
+  // Save inputs in sessionStorage
+  sessionStorage.setItem("name", name);
+  sessionStorage.setItem("object", object);
+  sessionStorage.setItem("place", place);
+  sessionStorage.setItem("adjective", adjective);
+  sessionStorage.setItem("action", action);
+
+  // Open new page
+  window.location.href = "story.html";
+});
+</script>
+</body>
+</html>
+

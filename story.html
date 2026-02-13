@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Micro Story</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📖 Your Story</h1>
+    <div class="story-section">
+      <p id="storyOutput"></p>
+    </div>
+    <button onclick="window.location.href='index.html'">Create Another Story</button>
+  </div>
+
+<script>
+const storyOutput = document.getElementById("storyOutput");
+
+// Read inputs from sessionStorage
+const name = sessionStorage.getItem("name") || "Alex";
+const object = sessionStorage.getItem("object") || "mysterious object";
+const place = sessionStorage.getItem("place") || "the forest";
+const adjective = sessionStorage.getItem("adjective") || "ancient";
+const action = sessionStorage.getItem("action") || "stumbled upon";
+
+// Story templates
+const storyTemplates = [
+  `${name} wandered through ${place}, feeling curious. Suddenly, they ${action} an ${adjective} ${object}. It glowed in the dim light, captivating ${name}'s attention.\nThey picked it up carefully, wondering what magical secrets it might hold. The adventure had just begun!`,
+
+  `In the heart of ${place}, ${name} was exploring when they noticed a ${adjective} ${object}. With a sense of awe, ${name} ${action} it.\nThe mysterious ${object} seemed alive, shimmering with an unexplainable energy. This moment would be remembered forever.`,
+
+  `${name} couldn't believe their eyes in ${place}. Right there, a ${adjective} ${object} lay before them. They ${action} it and felt a strange warmth.\nExcitement and curiosity filled ${name}'s heart. Could this ${object} be magical?`
+];
+
+// Pick random template
+const randomIndex = Math.floor(Math.random() * storyTemplates.length);
+storyOutput.textContent = storyTemplates[randomIndex];
+</script>
+</body>
+</html>
